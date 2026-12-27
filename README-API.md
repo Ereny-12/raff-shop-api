@@ -25,6 +25,9 @@ utils/serializers.js, utils/signToken.js, utils/escapeRegex.js
 | `JWT_SECRET` | the key that signs the customer and admin tokens |
 | `JWT_EXPIRES_IN` | how long a token lives, `8h` in production |
 | `CORS_ORIGIN` | the front end addresses, comma separated |
+| `MAIL_USER` | the Gmail account that sends the reset link |
+| `MAIL_APP_PASSWORD` | the 16 letter app password of that Gmail account |
+| `RESET_PASSWORD_URL` | the storefront reset page, the token is added after it |
 | `PORT` | the port the server listens on, Render sets it |
 
 ## Routes
@@ -39,6 +42,8 @@ Added for the live site:
 | POST | `/api/customers/login` | sign a shopper in, returns a token |
 | GET | `/api/customers/me` | the signed in shopper |
 | PATCH | `/api/customers/me` | change the name of the shopper |
+| POST | `/api/customers/forgot-password` | mail a reset link to the shopper |
+| PATCH | `/api/customers/reset-password/:token` | set the new password with the token from that link |
 | POST | `/api/orders` | the storefront checkout |
 | GET | `/api/orders/:id` | one order |
 | POST | `/api/admin/auth/login` | sign the admin in |

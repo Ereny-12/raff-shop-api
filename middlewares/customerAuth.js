@@ -23,7 +23,12 @@ const protectCustomer = async (req, res, next) => {
 
   const customer = await Customer.findById(payload.id);
 
-  if (!customer) {
+  // tokenVersion changes every time the password changes, so old tokens die.
+  // tokens from before the version existed count as version 0
+  const version = payload.version ?? 0;
+  const storedVersion = customer?.tokenVersion ?? 0;
+
+  if (!customer || storedVersion !== version) {
     return next(new AppError("This account is not allowed to do this right now", 401));
   }
 

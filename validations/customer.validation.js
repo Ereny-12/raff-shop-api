@@ -26,4 +26,14 @@ const emailOnly = yup.object({
   email: yup.string().trim().lowercase().email("This email does not look right").required("The email is required"),
 });
 
-module.exports = { signup, login, profile, emailOnly };
+// the same rules as her auth schema, so a reset password is as strong as a new one
+const newPassword = yup.object({
+  password: yup
+    .string()
+    .required("The new password is required")
+    .min(8, "The password needs at least 8 characters")
+    .matches(/[a-zA-Z]/, "The password needs at least one letter")
+    .matches(/[0-9]/, "The password needs at least one number"),
+});
+
+module.exports = { signup, login, profile, emailOnly, newPassword };

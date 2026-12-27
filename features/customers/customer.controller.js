@@ -39,9 +39,33 @@ const resendOtp = async (req, res) => {
   res.status(200).json({ status: "success", message: "No code is needed, you can sign in now" });
 };
 
+// POST /api/customers/forgot-password
+const forgotPassword = async (req, res) => {
+  const message = await customerService.forgotPassword(req.body.email);
+
+  res.status(200).json({ status: "success", message });
+};
+
+// PATCH /api/customers/reset-password/:token
+const resetPassword = async (req, res) => {
+  const customer = await customerService.resetPassword(req.params.token, req.body.password);
+
+  res.status(200).json({ status: "success", message: "Your password is changed, sign in with the new one", user: customer.toSafeJSON() });
+};
+
 // POST /api/customers/logout
 const logout = async (req, res) => {
   res.status(200).json({ status: "success", message: "Signed out" });
 };
 
-module.exports = { signup, login, me, updateProfile, confirmEmail, resendOtp, logout };
+module.exports = {
+  signup,
+  login,
+  me,
+  updateProfile,
+  confirmEmail,
+  resendOtp,
+  forgotPassword,
+  resetPassword,
+  logout,
+};
